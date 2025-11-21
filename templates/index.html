@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Login/Signup Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('signup')">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginTab" class="tab-content active">
+                <h2>Login</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <div id="loginError" class="error-message"></div>
+            </div>
+            
+            <!-- Signup Form -->
+            <div id="signupTab" class="tab-content">
+                <h2>Sign Up</h2>
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label for="signupUsername">Username</label>
+                        <input type="text" id="signupUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                </form>
+                <div id="signupError" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (hidden until logged in) -->
+    <div id="app" class="hidden">
+        <header>
+            <h1>💰 Finance Tracker</h1>
+            <div class="user-info">
+                <span id="usernameDisplay"></span>
+                <button onclick="handleLogout()" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Dashboard -->
+            <section class="dashboard">
+                <div class="stat-card income">
+                    <h3>Total Income</h3>
+                    <p id="totalIncome">₦0.00</p>
+                </div>
+                <div class="stat-card expense">
+                    <h3>Total Expenses</h3>
+                    <p id="totalExpense">₦0.00</p>
+                </div>
+                <div class="stat-card balance">
+                    <h3>Net Balance</h3>
+                    <p id="netBalance">₦0.00</p>
+                </div>
+            </section>
+
+            <!-- Transaction Form -->
+            <section class="transaction-form">
+                <h2>Add Transaction</h2>
+                <form id="transactionForm" onsubmit="handleAddTransaction(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="transactionType">Type</label>
+                            <select id="transactionType" required>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transactionAmount">Amount (₦)</label>
+                            <input type="number" id="transactionAmount" step="0.01" min="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="transactionDescription">Description</label>
+                        <input type="text" id="transactionDescription" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Transaction</button>
+                </form>
+            </section>
+
+            <!-- Transactions List -->
+            <section class="transactions">
+                <h2>Transactions</h2>
+                <div id="transactionsList" class="transactions-list">
+                    <p class="empty-state">No transactions yet. Add one above!</p>
+                </div>
+            </section>
+
+            <!-- Report Section -->
+            <section class="report-section">
+                <h2>Financial Report</h2>
+                <button onclick="loadReport()" class="btn btn-secondary">Generate Report</button>
+                <div id="reportContent" class="report-content"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
+
