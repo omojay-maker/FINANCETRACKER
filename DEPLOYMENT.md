@@ -25,7 +25,7 @@ This guide will help you deploy your Finance Tracker application to the internet
    - Configure:
      - **Name**: finance-tracker (or any name)
      - **Environment**: Python 3
-     - **Build Command**: `pip install -r requirement.txt`
+     - **Build Command**: `pip install -r requirements.txt`
      - **Start Command**: `python run.py`
    - Click "Create Web Service"
    - Your app will be live at: `https://your-app-name.onrender.com`
@@ -147,7 +147,7 @@ The platform will automatically redeploy your app.
 
 ## Troubleshooting
 
-- **Import errors**: Make sure all dependencies are in `requirement.txt`
+- **Import errors**: Make sure all dependencies are in `requirements.txt`
 - **Port errors**: Make sure your app uses `os.environ.get('PORT', 5000)`
 - **Static files not loading**: Check static folder configuration
 - **Database errors**: JSON files might not persist - consider using a real database

@@ -15,7 +15,7 @@ A personal finance tracking application with both CLI and Web interfaces.
 
 1. Install dependencies:
 ```bash
-pip install -r requirement.txt
+pip install -r requirements.txt
 ```
 
 ## Running the Application
@@ -58,7 +58,7 @@ FinanaceTracker/
 │   └── app.js
 ├── main.py          # CLI entry point
 ├── run.py           # Web server entry point
-└── requirement.txt  # Python dependencies
+└── requirements.txt  # Python dependencies
 ```
 
 ## Usage
