@@ -31,7 +31,10 @@ function showAuthModal() {
 function showApp(username) {
     document.getElementById('authModal').style.display = 'none';
     document.getElementById('app').classList.remove('hidden');
-    document.getElementById('usernameDisplay').textContent = `Welcome, ${username}!`;
+    const usernameText = document.querySelector('.username-text');
+    if (usernameText) {
+        usernameText.textContent = username;
+    }
 }
 
 function switchTab(tab) {
@@ -184,16 +187,18 @@ function displayTransactions(transactions) {
     container.innerHTML = transactions.map((transaction, index) => `
         <div class="transaction-item">
             <div class="transaction-info">
-                <div class="date">${formatDate(transaction.date)}</div>
+                <div class="date"><i class="fas fa-calendar-alt"></i> ${formatDate(transaction.date)}</div>
                 <div class="description">${transaction.description}</div>
-                <span class="type ${transaction.type}">${transaction.type}</span>
+                <span class="type ${transaction.type}">
+                    <i class="fas ${transaction.type === 'income' ? 'fa-arrow-up' : 'fa-arrow-down'}"></i> ${transaction.type}
+                </span>
             </div>
             <div class="transaction-amount ${transaction.type}">
                 ${transaction.type === 'income' ? '+' : '-'}₦${parseFloat(transaction.amount).toFixed(2)}
             </div>
             <div class="transaction-actions">
-                <button class="btn btn-edit" onclick="editTransaction(${index})">Edit</button>
-                <button class="btn btn-danger" onclick="deleteTransaction(${index})">Delete</button>
+                <button class="btn btn-edit" onclick="editTransaction(${index})"><i class="fas fa-edit"></i> Edit</button>
+                <button class="btn btn-danger" onclick="deleteTransaction(${index})"><i class="fas fa-trash"></i> Delete</button>
             </div>
         </div>
     `).join('');
@@ -308,16 +313,36 @@ async function loadReport() {
             document.getElementById('totalExpense').textContent = `₦${report.total_expenses.toFixed(2)}`;
             document.getElementById('netBalance').textContent = `₦${report.net_balance.toFixed(2)}`;
             
+            // Display report summary with remaining money
+            let html = '<div class="report-summary">';
+            html += '<h3><i class="fas fa-chart-line"></i> Financial Summary</h3>';
+            html += '<div class="summary-grid">';
+            html += `
+                <div class="summary-item">
+                    <div class="summary-label"><i class="fas fa-arrow-up"></i> Total Income</div>
+                    <div class="summary-value income">₦${report.total_income.toFixed(2)}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label"><i class="fas fa-arrow-down"></i> Total Expenses</div>
+                    <div class="summary-value expense">₦${report.total_expenses.toFixed(2)}</div>
+                </div>
+                <div class="summary-item highlight">
+                    <div class="summary-label"><i class="fas fa-wallet"></i> Remaining Money</div>
+                    <div class="summary-value remaining">₦${report.net_balance.toFixed(2)}</div>
+                </div>
+            `;
+            html += '</div></div>';
+            
             // Display category breakdown
-            let html = '<div class="category-breakdown"><h3>Category Breakdown</h3>';
+            html += '<div class="category-breakdown"><h3><i class="fas fa-tags"></i> Category Breakdown</h3>';
             
             if (Object.keys(report.category_breakdown).length === 0) {
-                html += '<p class="empty-state">No transactions to categorize yet.</p>';
+                html += '<p class="empty-state"><i class="fas fa-chart-bar"></i> No transactions to categorize yet.</p>';
             } else {
                 for (const [category, amount] of Object.entries(report.category_breakdown)) {
                     html += `
                         <div class="category-item">
-                            <span>${category}</span>
+                            <span><i class="fas fa-tag"></i> ${category}</span>
                             <strong>₦${parseFloat(amount).toFixed(2)}</strong>
                         </div>
                     `;
